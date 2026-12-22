@@ -19,36 +19,41 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 16 16"><path d="M3.5 1h6L13 4.5V15H3.5V1Zm1.4 1.4v11.2h6.7V5.4H8.7V2.4H4.9ZM6 7.4h4.5v1.2H6V7.4Zm0 2.6h4.5v1.2H6V10Z"/></symbol>
+  <symbol id="i-cite" viewBox="0 0 16 16"><path d="M2 9.2C2 5.9 3.6 3.6 6.4 2.8l.5 1.3C5.400 4.700 4.500 5.800 4.400 7.200h2.500v5H2v-3Zm7 0c0-3.300 1.600-5.600 4.400-6.400l.5 1.300c-1.500.6-2.400 1.700-2.500 3.100h2.500v5H9v-3Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.500 2.500 13 8l-8.500 5.500v-11Z"/></symbol>
+</svg>
 
 <header class="hero">
-<div class="wrap hero-grid">
-<div class="hero-text">
-  <h1>
-    <svg id="wordmark" role="img" aria-label="AnchorFlow"></svg>
-    <span class="subtitle">Learning anchor placement for faithful and editable SVG reconstruction</span>
-  </h1>
-  <div class="byline">
+  <div class="wrap">
+    <h1>
+      <svg id="wordmark" role="img" aria-label="AnchorFlow"></svg>
+      <span class="subtitle">Learning Anchor Placement for Faithful and Editable SVG Reconstruction</span>
+    </h1>
+    <p id="venue"></p>
     <p id="authors"></p>
     <p id="affils"></p>
-    <p id="venue"></p>
+    <nav id="links" aria-label="Paper links"></nav>
+    <div class="film-box">
+      <video id="film" class="film" width="1600" height="900" poster="img/film_poster.jpg" muted loop playsinline controls preload="metadata" aria-label="37-second silent film with examples from the paper. A nut and bolt drops from 335 anchors to 115 and a pen from 167 to 59, with the same picture. A lime comes apart into its layers. On a kingfisher's wing with 4 anchors, one edit moves the whole curve. With 16 anchors the same edit moves only the tip, and it takes seven edits to match.">
+        <source src="img/film.mp4" type="video/mp4">
+      </video>
+      <button id="film-toggle" type="button" hidden>Pause</button>
+    </div>
   </div>
-  <nav id="links" aria-label="Paper links"></nav>
-</div>
-<div class="film-box">
-<video id="film" class="film" width="864" height="1080" poster="img/film_poster.jpg" muted loop playsinline controls preload="metadata" aria-label="33-second silent film with examples from the paper. A nut and bolt drops from 335 anchors to 115 and a pen from 167 to 59, with the same picture. A lime comes apart into its layers. One of four anchors moves, and a kingfisher's wing changes shape.">
-  <source src="img/film.mp4" type="video/mp4">
-</video>
-<button id="film-toggle" type="button" hidden>Pause</button>
-</div>
-</div>
 </header>
 
 <main>
+<section class="wrap text" aria-labelledby="abs-h">
+  <h2 id="abs-h">Abstract</h2>
+  <p>Raster-to-SVG reconstruction requires faithful geometry and a compact control structure for editing. A central challenge is deciding where to place anchors: raster appearance alone does not determine how a contour should be divided into Bézier segments. We present AnchorFlow, which learns anchor placement from designer-authored SVGs to reconstruct accurate curves with sparse controls. Our key idea is to learn where designers place segment junctions, including those along smooth contours, through a sparse anchor field that jointly encodes contour geometry and these junctions. An anchor decoder predicts explicit anchor proposals from features learned under field supervision. These proposals guide boundary-constrained fitting and local refinement to recover cubic Bézier paths. On clean single-path inputs, AnchorFlow achieves 99.52% mean IoU while using 56.6% fewer anchors on average than AdaVec, with lower boundary error and closer agreement with source-SVG anchor layouts. Under boundary perturbations, it maintains high fidelity with limited anchor growth. Integrated into a component-based pipeline, the same path module also produces compact, faithful full-image reconstructions. On four local-editing tasks, our outputs require less median active time and fewer actions than AdaVec and LIVE while retaining high target-shape accuracy.</p>
+</section>
+
 <section class="wrap" id="try" aria-labelledby="try-h">
-  <div class="intro">
-    <h2 id="try-h">Drag the blue points to extend the arm of the X</h2>
-    <p>Both shapes were rebuilt from the same image. They look the same until you edit them. Move points until each shape fills its dashed outline.</p>
-  </div>
+  <h2 id="try-h">Edit both results yourself</h2>
+  <p class="lead">Both shapes were rebuilt from the same image. Drag the blue anchors to extend the arm of the X until each shape fills its dashed outline.</p>
   <div class="duo">
     <figure class="board-fig">
       <figcaption><b>AnchorFlow</b><span>12 anchors</span></figcaption>
@@ -64,21 +69,16 @@
   <div class="controls">
     <button id="play-demo" type="button">Play an example edit</button>
     <button id="play-reset" type="button">Reset both</button>
-    <p class="note">The example moves one anchor at a time, always the one that helps most, and stops at a 98.5% match. This is one of the four tasks in our editing study.</p>
   </div>
+  <p class="note">The example moves one anchor at a time, always the one that helps most, and stops at a 98.5% match. This is one of the four tasks in our editing study.</p>
 </section>
 
-<section class="wrap prose" aria-labelledby="why-h">
-  <h2 id="why-h">Where should the anchors go?</h2>
-  <p>Turning a picture into vector graphics means choosing where one curve ends and the next begins. These junctions are called anchors, and the picture does not say where they are. Many different sets of anchors draw the same outline.</p>
-  <p>Too many anchors make a shape tedious to edit. Too few lose its corners and fine features. Designers settle this by experience, and they also split smooth arcs that show no visible corner.</p>
-  <p>AnchorFlow learns that choice from SVG files drawn by designers. It first predicts where the anchors belong, then fits Bézier curves between them to the outline in the image. The learned part decides the structure, and the image decides the geometry.</p>
-</section>
-
-<section class="field" id="method" aria-labelledby="method-h">
-  <div class="wrap">
-    <h2 id="method-h">How AnchorFlow places anchors</h2>
-    <div class="stepper">
+<section class="wrap" id="method" aria-labelledby="method-h">
+  <h2 id="method-h">Method</h2>
+  <p class="lead">AFNet predicts an anchor field from the outline of a shape. A decoder turns its features into scored anchors, and cubic Bézier curves are fitted between them. The learned part decides the structure, and the image decides the geometry.</p>
+  <figure class="pipeline"><img src="img/pipeline.png" width="1275" height="1020" loading="lazy" alt="Pipeline figure: field supervision trains AFNet, anchor supervision trains the decoder on frozen features, and at inference the predicted anchors guide curve reconstruction for single paths and full images."></figure>
+  <h3>Step by step on one shape</h3>
+  <div class="stepper">
       <div class="stage">
         <svg id="stage" viewBox="0 0 256 256" role="img" aria-labelledby="stage-cap"></svg>
         <p id="stage-cap" class="stage-cap" aria-live="polite"></p>
@@ -89,22 +89,12 @@
       </div>
       <ol id="steps" class="steps"></ol>
     </div>
-    <div class="training">
-      <h3>Training in two stages</h3>
-      <p>The network trains on 31,950 paths from 15,996 designer-made SVG files. In the first stage, AFNet learns to predict the anchor field. In the second, AFNet is frozen and the anchor decoder learns to read anchor positions and scores from its features. Both stages together take about 14.6 hours on one A100 GPU.</p>
-      <details>
-        <summary>Show the pipeline figure from the paper</summary>
-        <img src="img/pipeline.png" width="1275" height="1020" loading="lazy" alt="Pipeline figure: field supervision trains AFNet, anchor supervision trains the decoder on frozen features, and at inference the predicted anchors guide curve reconstruction for single paths and full images.">
-      </details>
-    </div>
-  </div>
+  <p class="note">Trained on 31,950 paths from 15,996 designer-made SVG files. AFNet is trained first, then frozen while the decoder is trained. Both stages together take about 14.6 hours on one A100 GPU.</p>
 </section>
 
 <section class="wrap" id="shapes" aria-labelledby="shapes-h">
-  <div class="intro">
-    <h2 id="shapes-h">One shape, five vectorizers</h2>
-    <p>Pick a shape, then switch to the perturbed input to see how each method reacts to a rough boundary. Every path and point is the method's actual output.</p>
-  </div>
+  <h2 id="shapes-h">Single-path reconstruction</h2>
+  <p class="lead">Pick a shape, then switch to the perturbed input to see how each method reacts to a rough boundary. Every path and point is the method's actual output.</p>
   <div id="shape-picks" class="picks" role="radiogroup" aria-label="Shape"></div>
   <div class="bar">
     <div class="seg" role="radiogroup" aria-label="Input" id="shape-kind"></div>
@@ -112,13 +102,9 @@
   </div>
   <div id="shape-grid" class="grid6"></div>
   <p class="note">These ten shapes appear in the paper's figures and were chosen by the authors. The averages below cover all 2,400 test paths.</p>
-</section>
 
-<section class="wrap" id="bench" aria-labelledby="bench-h">
-  <div class="intro">
-    <h2 id="bench-h">Accuracy and anchor count on 2,400 paths</h2>
-    <p>On clean inputs AnchorFlow reaches 99.52% mean IoU with 9.5 anchors per path, 56.6% fewer than AdaVec. PolyFit scores slightly higher (99.66%) and uses 3.4 times as many anchors. When the boundary is perturbed, AnchorFlow keeps the highest IoU and its anchor count grows by about a third.</p>
-  </div>
+  <h3 id="bench-h">Averages over 2,400 paths</h3>
+  <p class="lead">On clean inputs AnchorFlow reaches 99.52% mean IoU with 9.5 anchors per path, 56.6% fewer than AdaVec. PolyFit scores slightly higher (99.66%) and uses 3.4 times as many anchors. When the boundary is perturbed, AnchorFlow keeps the highest IoU and its anchor count grows by about a third.</p>
   <figure class="chart-fig">
     <figcaption>Mean IoU against mean anchors per path. Each line runs from clean input (open circle) to perturbed input (filled circle). Up and to the left is better.</figcaption>
     <div id="chart" class="chart"></div>
@@ -130,10 +116,8 @@
 </section>
 
 <section class="wrap" id="images" aria-labelledby="images-h">
-  <div class="intro">
-    <h2 id="images-h">From single paths to full images</h2>
-    <p>For a full image, a decomposition step based on AdaVec separates the components, AnchorFlow rebuilds each path, and the paths are put back in order. Drag the divider to compare the input pixels with the SVG.</p>
-  </div>
+  <h2 id="images-h">Full-image reconstruction</h2>
+  <p class="lead">A decomposition step based on AdaVec separates the components, AnchorFlow rebuilds each path, and the paths are put back in order. Drag the divider to compare the input pixels with the SVG.</p>
   <div class="compare-layout">
     <div>
       <div class="compare" id="compare">
@@ -156,10 +140,8 @@
 </section>
 
 <section class="wrap" id="study" aria-labelledby="study-h">
-  <div class="intro">
-    <h2 id="study-h">Do fewer anchors make editing easier?</h2>
-    <p>Eighteen people edited shapes to match a target outline in four tasks, starting from the output of AdaVec, LIVE, AnchorFlow, or the designer's own SVG. With AnchorFlow the median attempt took 15.5 seconds and 4 actions. With the designer's SVG it took 16.0 seconds and 4 actions.</p>
-  </div>
+  <h2 id="study-h">Editing study</h2>
+  <p class="lead">Eighteen people edited shapes to match a target outline in four tasks, starting from the output of AdaVec, LIVE, AnchorFlow, or the designer's own SVG. With AnchorFlow the median attempt took 15.5 seconds and 4 actions. With the designer's SVG it took 16.0 seconds and 4 actions.</p>
   <div class="legend" id="study-legend"></div>
   <div class="duo charts">
     <figure class="chart-fig"><figcaption>Median active time, in seconds</figcaption><div id="study-time" class="chart"></div></figure>
@@ -168,7 +150,7 @@
   <p class="note">Eighteen attempts per task and condition, with a 90-second limit. Actions are insertions, deletions and moves. Hover or focus a point for the exact value and the final match with the target. The four tasks were selected by the authors.</p>
 </section>
 
-<section class="wrap prose" id="limits" aria-labelledby="limits-h">
+<section class="wrap text" id="limits" aria-labelledby="limits-h">
   <h2 id="limits-h">Limitations</h2>
   <ul>
     <li>Tracing is much faster. A single path takes AnchorFlow about 0.8 seconds, and Potrace about 0.015.</li>
@@ -178,14 +160,10 @@
   </ul>
 </section>
 
-<section class="wrap prose" id="code" aria-labelledby="code-h">
-  <h2 id="code-h">Code and weights</h2>
-  <p id="code-status"></p>
-</section>
-
-<section class="wrap" id="cite" aria-labelledby="cite-h">
-  <h2 id="cite-h">Citation</h2>
-  <div class="bib"><pre id="bibtex"></pre><button id="copy" type="button">Copy BibTeX</button></div>
+<section class="wrap text" id="cite" aria-labelledby="cite-h">
+  <h2 id="cite-h">BibTeX</h2>
+  <div class="bib"><pre id="bibtex"></pre><button id="copy" type="button">Copy</button></div>
+  <p class="note" id="code-status"></p>
 </section>
 </main>
 

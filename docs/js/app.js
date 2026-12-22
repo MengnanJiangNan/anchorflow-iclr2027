@@ -71,17 +71,13 @@
     const A = $('#authors');
     if (S.authors.length) {
       S.authors.forEach((a, i) => {
-        if (i) A.append(', ');
-        A.append(a.url ? h('a', { href: a.url, textContent: a.name }) : a.name);
-        if (S.affiliations.length > 1 && a.affil) A.append(h('sup', { textContent: a.affil.join(',') }));
+        const who = h('span', { className: 'who' }, a.url ? h('a', { href: a.url, textContent: a.name }) : a.name);
+        if (S.affiliations.length > 1 && a.affil) who.append(h('sup', { textContent: a.affil.join(',') }));
+        A.append(who, ' ');
       });
     } else A.append(h('span', { className: 'todo', textContent: 'Author names: add them in docs/config.js' }));
-    S.affiliations.forEach((a, i) => {
-      if (i) $('#affils').append(', ');
-      if (S.affiliations.length > 1) $('#affils').append(h('sup', { textContent: i + 1 }));
-      $('#affils').append(a);
-    });
-    $('#venue').textContent = `Accepted at ${S.venue}`;
+    S.affiliations.forEach((a, i) => $('#affils').append(h('span', {}, ...(S.affiliations.length > 1 ? [h('sup', { textContent: i + 1 }), ' '] : []), a), ' '));
+    $('#venue').textContent = S.venue;
 
     /* The film plays while it is visible, unless the visitor paused it or prefers less motion. */
     const film = $('#film'), toggle = $('#film-toggle');
@@ -96,10 +92,15 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: .25 }).observe(film);
     else { visible = true; sync(); }
 
-    const L = $('#links'), add = (text, href) => href && L.append(h('a', { href, textContent: text }));
-    add('Paper (PDF)', S.links.paper); add('arXiv', S.links.arxiv); add('OpenReview', S.links.openreview);
-    add(S.links.code ? 'Code' : 'Code (coming soon)', S.links.code || '#code');
-    add('Results', '#shapes'); add('Citation', '#cite');
+    const L = $('#links');
+    const add = (icon, text, href) => {
+      if (!href) return;
+      const a = h('a', { href, className: 'pill' }), g = el('svg', { viewBox: '0 0 16 16', 'aria-hidden': true }, a);
+      el('use', { href: '#i-' + icon }, g); a.append(text); L.append(a);
+    };
+    add('paper', 'Paper', S.links.paper); add('paper', 'arXiv', S.links.arxiv); add('paper', 'OpenReview', S.links.openreview);
+    add('github', S.links.code ? 'Code' : 'Code (coming soon)', S.links.code || S.links.github);
+    add('cite', 'BibTeX', '#cite');
 
     const C = $('#code-status');
     if (S.links.code) C.append('The code and pretrained weights are available at ', h('a', { href: S.links.code, textContent: S.links.code }), '.');

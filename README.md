@@ -1,27 +1,37 @@
+<div align="center">
+
 # AnchorFlow
 
-**Learning Anchor Placement for Faithful and Editable SVG Reconstruction**, ICLR 2027
+### Learning Anchor Placement for Faithful and Editable SVG Reconstruction
 
-Mengnan Jiang<sup>1,2</sup>, Christian Franke<sup>1</sup>, Michele Franco Adesso<sup>1</sup>, Antonio Haas<sup>1</sup>, Grace Li Zhang<sup>2</sup>  
-<sup>1</sup>Mercedes-Benz AG, <sup>2</sup>Technical University of Darmstadt
+**Mengnan Jiang**<sup>1,2</sup> &emsp; **Christian Franke**<sup>1</sup> &emsp; **Michele Franco Adesso**<sup>1</sup> &emsp; **Antonio Haas**<sup>1</sup> &emsp; **Grace Li Zhang**<sup>2</sup>
 
-[Project page with live demos](https://mengnanjiangnan.github.io/anchorflow-iclr2027/) | [Paper (arXiv)](https://arxiv.org/abs/2605.19551)
+<sup>1</sup> Mercedes-Benz AG &emsp; <sup>2</sup> Technical University of Darmstadt
 
-<p align="center"><a href="https://mengnanjiangnan.github.io/anchorflow-iclr2027/"><img src="docs/img/film.gif" width="440" alt="A kingfisher is drawn in lines and color. Then a nut and bolt drops from 335 anchors with AdaVec to 115 with AnchorFlow."></a></p>
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-000000?style=flat-square)](https://mengnanjiangnan.github.io/anchorflow-iclr2027/)
+[![Project page](https://img.shields.io/badge/Project-page-0a6ed1?style=flat-square)](https://mengnanjiangnan.github.io/anchorflow-iclr2027/)
+[![arXiv](https://img.shields.io/badge/arXiv-2605.19551-5f6468?style=flat-square)](https://arxiv.org/abs/2605.19551)
+[![Code](https://img.shields.io/badge/Code-coming_soon-a3a8ad?style=flat-square&logo=github&logoColor=white)](#code)
 
-AnchorFlow turns raster shapes into SVG paths that are accurate and easy to edit. It learns where to put anchor points from SVGs drawn by designers, then fits Bézier curves between them to the outline in the image. The animation opens with the kingfisher from Figure 1 of the paper, which is an illustration, and then shows real outputs of AdaVec and AnchorFlow for the same image. On the project page you can edit two results yourself.
+<a href="https://mengnanjiangnan.github.io/anchorflow-iclr2027/"><img src="docs/img/film.gif" width="100%" alt="A kingfisher is drawn in lines and color. Then a nut and bolt drops from 335 anchors with AdaVec to 115 with AnchorFlow."></a>
 
-## Code status
+<sub>The kingfisher is an illustration from Figure 1 of the paper. The nut and bolt shows real outputs. The full film and live demos are on the <a href="https://mengnanjiangnan.github.io/anchorflow-iclr2027/">project page</a>.</sub>
 
-**Code and pretrained weights are coming soon.** Watch this repository to hear when they arrive.
+</div>
 
-Until then, the repository holds the project page and the example results shown on it.
+## Overview
+
+Converting an image to vector graphics means choosing where one curve ends and the next begins. Too many of these anchors make a shape tedious to edit, and too few lose detail. AnchorFlow learns where to place them from SVGs drawn by designers, then fits Bézier curves between them to the outline in the image.
+
+- **Accurate.** 99.52% mean IoU on 2,400 test shapes.
+- **Compact.** 56.6% fewer anchors on average than AdaVec.
+- **Easier to edit.** In a study with 18 people, edits took less median time and fewer actions than with AdaVec or LIVE results.
 
 ## Method
 
-![Pipeline](docs/img/pipeline.png)
+<div align="center"><img src="docs/img/pipeline.png" width="760" alt="Pipeline: field supervision trains AFNet, anchor supervision trains the decoder, and the predicted anchors guide curve reconstruction."></div>
 
-1. **Anchor field.** AFNet predicts an image that combines the contour with peaks at likely segment junctions. It is trained on 31,950 paths from 15,996 designer-made SVG files.
+1. **Anchor field.** AFNet predicts an image that combines the contour with peaks at likely segment junctions.
 2. **Anchor decoder.** A small attention-based decoder reads AFNet's features and outputs anchor positions with scores.
 3. **Curve reconstruction.** Cubic Béziers are fitted to the observed outline between consecutive anchors. Anchors that are not needed are merged away.
 4. **Full images.** A decomposition step based on AdaVec separates the components. Each path is rebuilt, then the image is assembled and optimized.
@@ -52,9 +62,11 @@ Full images, mean over 100 images per dataset.
 
 Bold marks the better of the two methods in this table. The [project page](https://mengnanjiangnan.github.io/anchorflow-iclr2027/) has all baselines. On HeisenVec, LIVE and VTracer are ahead of AnchorFlow on some quality metrics.
 
-## Limitations
-
 AnchorFlow is slower than tracing methods. Full-image results inherit errors from the decomposition step, and a misplaced anchor can distort fine detail.
+
+## Code
+
+**Code and pretrained weights are coming soon.** Watch this repository to hear when they arrive. Until then it holds the project page and the example results shown on it.
 
 ## Citation
 
@@ -67,6 +79,6 @@ AnchorFlow is slower than tracing methods. Full-image results inherit errors fro
 }
 ```
 
-## Licenses
+## License
 
 No license has been granted for the page or the results yet. Third-party material keeps its own license, see [ASSETS.md](ASSETS.md).

@@ -18,6 +18,7 @@ window.SITE = {
     paper: '',       // PDF
     arxiv: 'https://arxiv.org/abs/2605.19551',
     openreview: '',
+    github: 'https://github.com/MengnanJiangNan/anchorflow-iclr2027',
     code: ''         // set once the code is public; the page then stops saying "not public yet"
   },
 
