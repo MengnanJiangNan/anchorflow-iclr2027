@@ -9,7 +9,7 @@ Mengnan Jiang<sup>1,2</sup>, Christian Franke<sup>1</sup>, Michele Franco Adesso
 
 <p align="center"><a href="https://mengnanjiangnan.github.io/anchorflow-iclr2027/"><img src="docs/img/film.gif" width="440" alt="A kingfisher is drawn in lines and color. Then a nut and bolt drops from 335 anchors with AdaVec to 115 with AnchorFlow."></a></p>
 
-AnchorFlow turns raster shapes into SVG paths that are accurate and easy to edit. It learns where to put anchor points from SVGs drawn by designers, then fits Bézier curves between them to the outline in the image. The animation shows real outputs of AdaVec and AnchorFlow for the same images. On the project page you can edit two results yourself.
+AnchorFlow turns raster shapes into SVG paths that are accurate and easy to edit. It learns where to put anchor points from SVGs drawn by designers, then fits Bézier curves between them to the outline in the image. The animation opens with the kingfisher from Figure 1 of the paper, which is an illustration, and then shows real outputs of AdaVec and AnchorFlow for the same image. On the project page you can edit two results yourself.
 
 ## Code status
 
